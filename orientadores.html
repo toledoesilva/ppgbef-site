@@ -16,8 +16,9 @@ mark{background:none;color:#4d8dff;font-weight:600}
 var q=document.getElementById('q'),res=document.getElementById('res'),cnt=document.getElementById('cnt'),filt='';
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function ini(n){var p=n.replace(/Profa?\. Dra?\. /,'').split(' ');return p[0][0]+p[p.length-1][0]}
-function hl(s,w){if(!w)return s;var ns=norm(s),i=ns.indexOf(w);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+w.length)+'</mark>'+s.slice(i+w.length)}
-function render(){var w=norm(q.value.trim());var r=D.filter(function(d){return (!filt||d[3].indexOf(filt)>=0)&&(!w||norm(d[0]+' '+d[2]+' '+d[3]).indexOf(w)>=0)});
+function stem(w){var x=w;['ologicas','ologicos','ologica','ologico','ologia','idades','idade','icas','icos','ica','ico','ias','ia','es','s'].some(function(f){if(x.length-f.length>=5&&x.slice(-f.length)==f){x=x.slice(0,-f.length);return true}});return x}
+function hl(s,w){if(!w)return s;var ns=norm(s),i=ns.indexOf(w);if(i<0){w=stem(w);i=ns.indexOf(w)}return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+w.length)+'</mark>'+s.slice(i+w.length)}
+function render(){var w=norm(q.value.trim());var r=D.filter(function(d){return (!filt||d[3].indexOf(filt)>=0)&&(!w||(function(t){return t.indexOf(w)>=0||t.indexOf(stem(w))>=0})(norm(d[0]+' '+d[2]+' '+d[3])))});
 cnt.innerHTML='<i>'+r.length+'</i> '+(r.length==1?'docente':'docentes')+(w?' para “'+q.value.trim()+'”':'');
 res.innerHTML=r.map(function(d,i){return '<div class="row" style="animation-delay:'+(i*40)+'ms"><div class="av">'+ini(d[0])+'</div><div><div class="nm">'+hl(d[0],w)+'</div><div class="lab" style="margin-top:6px">'+d[3]+(d[1]?' · '+d[1]:'')+'</div></div><div class="ds">'+hl(d[2],w)+'</div><div class="ar" style="font-size:24px;text-align:right">→</div></div>'}).join('')}
 q.addEventListener('input',render);
