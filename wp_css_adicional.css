@@ -1,4 +1,4 @@
-/* Protótipo PPGBEF: afeta só os iframes que apontam para toledoesilva.github.io/ppgbef-site/ */
+/* Protótipo PPGBEF: afeta só páginas que contêm iframe de toledoesilva.github.io/ppgbef-site/ */
 iframe[src*="ppgbef-site/"]{display:block;width:100%;border:0;margin:0 0 24px;background:#0a0f1c}
 iframe[src*="ppgbef-site/orientadores"]{height:clamp(600px,90vh,860px)}
 @media (max-width:680px){
@@ -8,3 +8,7 @@ iframe[src*="ppgbef-site/orientadores"]{height:clamp(600px,90vh,860px)}
 @media (max-width:860px){
   iframe[src*="ppgbef-site/guia"]{height:1440px}
 }
+/* largura total só nessas páginas */
+section.group:has(iframe[src*="ppgbef-site/"]) > #sidebar_left,
+section.group:has(iframe[src*="ppgbef-site/"]) > #sidebar_right{display:none}
+section.group:has(iframe[src*="ppgbef-site/"]) > .col{width:100%;margin-left:0}
