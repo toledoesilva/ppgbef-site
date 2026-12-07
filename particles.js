@@ -1,6 +1,6 @@
 (function(){
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-var N=2600;
+var N=3400;
 function circle(cx,cy,r,n,wob,ph,R){var p=[];for(var k=0;k<=n;k++){var a=k/n*Math.PI*2;var rr=r*(1+(wob||0)*(Math.sin(3*a+(ph||0))*.6+Math.sin(5*a+2*(ph||0))*.4));p.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)*(R||1)])}return p}
 function len(pl){var L=0;for(var i=1;i<pl.length;i++)L+=Math.hypot(pl[i][0]-pl[i-1][0],pl[i][1]-pl[i-1][1]);return L}
 function sample(pl,m){var L=len(pl),out=[];if(m<1)return out;var step=L/m,acc=0,seg=0,pos=0;for(var k=0;k<m;k++){var d=k*step;while(seg<pl.length-2&&acc+Math.hypot(pl[seg+1][0]-pl[seg][0],pl[seg+1][1]-pl[seg][1])<d){acc+=Math.hypot(pl[seg+1][0]-pl[seg][0],pl[seg+1][1]-pl[seg][1]);seg++}var a=pl[seg],b=pl[seg+1],sl=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=Math.min(1,(d-acc)/sl);out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}return out}
@@ -48,7 +48,7 @@ function stages(cx,cy,S){
   out.push(build(L,F,R,.86));
   return out}
 window.PART=function(canvas,opt){
-  var ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;var st=stages(opt.cx,opt.cy,opt.S);
+  var ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,KK=opt.k||1;var st=stages(opt.cx,opt.cy,opt.S);
   var seed=rng(5),swirl=[];for(var i=0;i<N;i++)swirl.push([(seed()-.5)*2,seed()*6.28]);
   function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
   return function(s,t){
@@ -56,10 +56,10 @@ window.PART=function(canvas,opt){
     var k=Math.min(2,Math.floor(s)),u=s-k;if(s>=3){k=2;u=1}var e=ease(Math.max(0,Math.min(1,(u-.2)/.6)));
     var A=st[k],B=st[k+1],near=e<.5?A:B,X=new Float32Array(N),Y=new Float32Array(N);
     for(var i=0;i<N;i++){var a=A.P[i],b=B.P[i],sw=Math.sin(e*Math.PI)*90*swirl[i][0];var dx=b[0]-a[0],dy=b[1]-a[1],dl=Math.hypot(dx,dy)||1;
-      X[i]=a[0]+dx*e-dy/dl*sw+Math.sin(t*.9+swirl[i][1])*1.2;Y[i]=a[1]+dy*e+dx/dl*sw+Math.cos(t*.8+swirl[i][1])*1.2}
+      X[i]=a[0]+dx*e-dy/dl*sw+Math.sin(t*.9+swirl[i][1])*1.2*KK;Y[i]=a[1]+dy*e+dx/dl*sw+Math.cos(t*.8+swirl[i][1])*1.2*KK}
     ctx.globalCompositeOperation='lighter';
-    ctx.strokeStyle=opt.line;ctx.lineWidth=1;ctx.beginPath();
-    for(var i=0;i<N;i++){var j=near.part[i];if(j<0)continue;var d=Math.hypot(X[j]-X[i],Y[j]-Y[i]);if(d<34){ctx.moveTo(X[i],Y[i]);ctx.lineTo(X[j],Y[j])}}ctx.stroke();
-    for(var i=0;i<N;i++){var ty=near.typ[i];ctx.fillStyle=ty==1?opt.acc:(ty==3?opt.acc2:opt.dot);var r=ty==1?1.9:(ty==2?1.3:1.5);ctx.fillRect(X[i]-r,Y[i]-r,2*r,2*r)}
+    ctx.strokeStyle=opt.line;ctx.lineWidth=.7*KK;ctx.beginPath();
+    for(var i=0;i<N;i++){var j=near.part[i];if(j<0)continue;var d=Math.hypot(X[j]-X[i],Y[j]-Y[i]);if(d<34*KK){ctx.moveTo(X[i],Y[i]);ctx.lineTo(X[j],Y[j])}}ctx.stroke();
+    for(var i=0;i<N;i++){var ty=near.typ[i];ctx.fillStyle=ty==1?opt.acc:(ty==3?opt.acc2:opt.dot);var r=(ty==1?1.7:(ty==2?1.1:1.25))*KK;ctx.fillRect(X[i]-r,Y[i]-r,2*r,2*r)}
   }};
 })();
