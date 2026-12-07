@@ -6,16 +6,16 @@
 <canvas id="cv" style="position:absolute;inset:0"></canvas>
 <div class="wrap" style="position:absolute;left:0;top:0;z-index:2;max-width:62%">
 <div class="lab"><i>●</i> PPGBEF · CAPES Ciências Biológicas I</div>
-<h1 class="d" style="font-size:clamp(56px,9.2vw,176px);margin-top:4vh">Da estrutura<br><span style="color:#4d8dff">à função.</span></h1>
-<p style="font-size:clamp(15px,1.15vw,21px);line-height:1.5;color:#b4bccb;max-width:min(600px,44vw);margin-top:4vh">Mestrado e Doutorado em Biologia Celular e Molecular e em Ciências Fisiológicas. Pesquisa da molécula ao organismo no Centro de Ciências Biológicas da UFSC.</p>
+<h1 class="d" style="font-size:clamp(48px,8.4vw,176px);margin-top:4vh">Da estrutura<br><span style="color:#4d8dff">à função.</span></h1>
+<p style="font-size:clamp(15px,1.15vw,21px);line-height:1.5;color:#b4bccb;max-width:min(600px,52vw);margin-top:4vh">Mestrado e Doutorado em Biologia Celular e Molecular e em Ciências Fisiológicas. Pesquisa da molécula ao organismo no Centro de Ciências Biológicas da UFSC.</p>
 <div style="display:flex;gap:12px;margin-top:4vh;flex-wrap:wrap"><a href="orientadores.html" target="_top" class="mono" style="background:#4d8dff;color:#fff;padding:14px 20px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Encontre um orientador →</a><a href="guia.html" class="mono" style="border:1px solid #1c2438;padding:14px 20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Guia do curso</a></div></div>
 <div class="wrap" style="position:absolute;right:0;top:0;text-align:right;z-index:2"><div class="lab">Escala</div><div id="sc" class="mono" style="font-weight:700;font-size:clamp(24px,2.4vw,44px);margin-top:8px">10⁻⁹ m</div><div id="nm" class="lab" style="margin-top:6px"><i>01</i> Molécula</div></div>
 <div id="segs" style="position:absolute;left:clamp(24px,4vw,64px);right:clamp(24px,4vw,64px);bottom:clamp(20px,4vh,48px);z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px"></div>
 </section><script src="particles.js"></script><script>var ST=[['Molécula','10⁻⁹ m'],['Célula','10⁻⁵ m'],['Tecido','10⁻³ m'],['Sistema','10⁻¹ m']];
 var segs=document.getElementById('segs');ST.forEach(function(s,i){segs.innerHTML+='<div><div style="height:2px;background:#1c2438"><div id="fl'+i+'" style="height:2px;width:0;background:#4d8dff"></div></div><span id="sl'+i+'" class="lab" style="display:block;margin-top:12px">0'+(i+1)+' '+s[0]+'</span></div>'});
 var cv=document.getElementById('cv'),draw,t0=performance.now();
-function setup(){var h=document.getElementById('hero');cv.width=h.clientWidth;cv.height=h.clientHeight;var W=cv.width,H=cv.height;var narrow=W<900;
-draw=PART(cv,{cx:narrow?W*.5:W*.72,cy:H*.48,S:narrow?Math.min(W*.4,H*.3):Math.min(W*.17,H*.34),bg:'#0a0f1c',dot:'rgba(238,242,250,'+(narrow?.35:.85)+')',line:'rgba(238,242,250,.25)',acc:'#4d8dff',acc2:'#ffffff'})}
+function setup(){var h=document.getElementById('hero');cv.width=h.clientWidth;cv.height=h.clientHeight;var W=cv.width,H=cv.height;var narrow=W<700,mid=!narrow&&W<1100;
+draw=PART(cv,{cx:narrow?W*.5:mid?W*.76:W*.72,cy:H*.52,S:narrow?Math.min(W*.4,H*.3):mid?Math.min(W*.14,H*.28):Math.min(W*.17,H*.34),bg:'#0a0f1c',dot:'rgba(238,242,250,'+(narrow?.35:.85)+')',line:'rgba(238,242,250,.25)',acc:'#4d8dff',acc2:'#ffffff'})}
 setup();addEventListener('resize',setup);
 var P=4.2,Hd=1.6;function sAt(t){var cyc=t%(P*6),k=Math.floor(cyc/P),u=cyc-k*P,f=u<Hd?0:(u-Hd)/(P-Hd);var seq=[0,1,2,3,2,1,0];return seq[k]+(seq[k+1]-seq[k])*f}
 function loop(now){var t=Math.max(0,(now-t0)/1000),s=sAt(t);draw(s,t);var k=Math.round(s);document.getElementById('sc').textContent=ST[k][1];document.getElementById('nm').innerHTML='<i>0'+(k+1)+'</i> '+ST[k][0];
